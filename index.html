@@ -630,7 +630,9 @@ footer{background:var(--sapin-3);color:#FFF8EC}
     var m=parseInt(get('hour'),10)*60+parseInt(get('minute'),10);
     var ouvertJour=function(d){return d===0||d>=3};
     var el=document.getElementById('statut'),tx=document.getElementById('statut-txt');
-    if(j>=0){
+    var fermeExc=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris'}).format(new Date())==='2026-11-22';
+    if(fermeExc){tx.textContent='Fermé ce soir · mercredi 19h'}
+    else if(j>=0){
       if(ouvertJour(j)&&m>=1140&&m<1320){el.classList.add('ouvert');tx.textContent='Ouvert · jusqu’à 22h'}
       else if(ouvertJour(j)&&m<1140){tx.textContent='Ouvre ce soir à 19h'}
       else{
