@@ -302,11 +302,12 @@ footer{background:var(--sapin-3);color:#FFF8EC}
 <link rel="canonical" href="https://amoredisicilia.fr/">
 </head>
 <body>
-<!-- Fermeture exceptionnelle (s'affiche uniquement le 22/11/2026, heure de Paris) -->
+<!-- Fermeture exceptionnelle du 11 au 13/12/2026 : annonce du 04/12 au 10/12, puis « fermé » du 11/12 au 13/12 (heure de Paris) -->
 <div id="fermeture-exc" hidden style="position:relative;z-index:50;background:#9D0E20;color:#FFF8EC;text-align:center;padding:14px 18px;font:700 1rem/1.4 'Figtree','Helvetica Neue',Arial,sans-serif">
-  ⚠️ Fermeture exceptionnelle ce soir, dimanche 22 novembre : pas de vente à emporter ni de commandes.<br><span style="font-weight:500">On vous retrouve mercredi dès 19h. Grazie mille !</span>
+  <span id="fexc-avant">⚠️ Fermeture exceptionnelle du vendredi 11 au dimanche 13 décembre : pas de vente à emporter ni de commandes.<br><span style="font-weight:500">Dernières commandes jeudi 10 décembre · Réouverture mercredi 16 décembre dès 19h. Grazie mille !</span></span>
+  <span id="fexc-pendant" hidden>⚠️ Fermeture exceptionnelle jusqu’au dimanche 13 décembre inclus : pas de vente à emporter ni de commandes.<br><span style="font-weight:500">On vous retrouve mercredi 16 décembre dès 19h. Grazie mille !</span></span>
 </div>
-<script>(function(){try{var d=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris'}).format(new Date());if(d==='2026-11-22'){document.getElementById('fermeture-exc').hidden=false;}}catch(e){}})();</script>
+<script>(function(){try{var d=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris'}).format(new Date());if(d>='2026-12-04'&&d<='2026-12-13'){document.getElementById('fermeture-exc').hidden=false;if(d>='2026-12-11'){document.getElementById('fexc-avant').hidden=true;document.getElementById('fexc-pendant').hidden=false;}}}catch(e){}})();</script>
 
 
 <header class="top">
@@ -342,7 +343,7 @@ footer{background:var(--sapin-3);color:#FFF8EC}
           <a class="btn btn-ghost" href="https://www.ubereats.com/store-browse-uuid/445ca3c5-136f-5aaa-9697-f885b4c8e107?diningMode=DELIVERY" target="_blank" rel="noopener">Uber Eats</a>
         </div>
         <div class="preuves">
-          <span><b>★★★★★</b> 4,9/5 · 31 avis Google</span>
+          <span><b>★★★★★</b> 4,9/5 · 38 avis Google</span>
           <span>Mercredi au dimanche, 19h – 22h</span>
         </div>
       </div>
@@ -515,7 +516,7 @@ footer{background:var(--sapin-3);color:#FFF8EC}
         <div class="chiffres">
           <div class="chiffre"><b>11</b><span>pinse à la carte</span></div>
           <div class="chiffre"><b>4</b><span>arancini roulés main</span></div>
-          <div class="chiffre"><b>4,9</b><span>sur 5, 31 avis Google</span></div>
+          <div class="chiffre"><b>4,9</b><span>sur 5, 38 avis Google</span></div>
         </div>
         <p class="citation">« Mangia bene, ridi spesso, ama molto. »<small>Mange bien, ris souvent, aime beaucoup.</small></p>
       </div>
@@ -630,8 +631,9 @@ footer{background:var(--sapin-3);color:#FFF8EC}
     var m=parseInt(get('hour'),10)*60+parseInt(get('minute'),10);
     var ouvertJour=function(d){return d===0||d>=3};
     var el=document.getElementById('statut'),tx=document.getElementById('statut-txt');
-    var fermeExc=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris'}).format(new Date())==='2026-11-22';
-    if(fermeExc){tx.textContent='Fermé ce soir · mercredi 19h'}
+    var auj=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris'}).format(new Date());
+    var fermeExc=['2026-12-11','2026-12-12','2026-12-13'].indexOf(auj)>=0;
+    if(fermeExc){tx.textContent='Fermeture exceptionnelle · mercredi 16 déc. 19h'}
     else if(j>=0){
       if(ouvertJour(j)&&m>=1140&&m<1320){el.classList.add('ouvert');tx.textContent='Ouvert · jusqu’à 22h'}
       else if(ouvertJour(j)&&m<1140){tx.textContent='Ouvre ce soir à 19h'}

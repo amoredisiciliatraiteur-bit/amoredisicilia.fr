@@ -108,11 +108,12 @@ textarea{min-height:64px;resize:vertical}
 </style>
 </head>
 <body>
-<!-- Fermeture exceptionnelle (s'affiche uniquement le 22/11/2026, heure de Paris) -->
+<!-- Fermeture exceptionnelle du 11 au 13/12/2026 : annonce du 04/12 au 10/12, puis « fermé » du 11/12 au 13/12 (heure de Paris) -->
 <div id="fermeture-exc" hidden style="position:relative;z-index:50;background:#9D0E20;color:#FFF8EC;text-align:center;padding:14px 18px;font:700 1rem/1.4 'Figtree','Helvetica Neue',Arial,sans-serif">
-  ⚠️ Fermeture exceptionnelle ce soir, dimanche 22 novembre : pas de vente à emporter ni de commandes.<br><span style="font-weight:500">On vous retrouve mercredi dès 19h. Grazie mille !</span>
+  <span id="fexc-avant">⚠️ Fermeture exceptionnelle du vendredi 11 au dimanche 13 décembre : pas de vente à emporter ni de commandes.<br><span style="font-weight:500">Dernières commandes jeudi 10 décembre · Réouverture mercredi 16 décembre dès 19h. Grazie mille !</span></span>
+  <span id="fexc-pendant" hidden>⚠️ Fermeture exceptionnelle jusqu’au dimanche 13 décembre inclus : pas de vente à emporter ni de commandes.<br><span style="font-weight:500">On vous retrouve mercredi 16 décembre dès 19h. Grazie mille !</span></span>
 </div>
-<script>(function(){try{var d=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris'}).format(new Date());if(d==='2026-11-22'){document.getElementById('fermeture-exc').hidden=false;}}catch(e){}})();</script>
+<script>(function(){try{var d=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris'}).format(new Date());if(d>='2026-12-04'&&d<='2026-12-13'){document.getElementById('fermeture-exc').hidden=false;if(d>='2026-12-11'){document.getElementById('fexc-avant').hidden=true;document.getElementById('fexc-pendant').hidden=false;}}}catch(e){}})();</script>
 
 <header class="top">
   <div class="wrap">
@@ -322,7 +323,7 @@ textarea{min-height:64px;resize:vertical}
   // créneaux
   var J=document.getElementById('jour'),H=document.getElementById('heure');
   function parisNow(){var d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));return d}
-  var FERMETURES=['2026-11-01','2026-11-11']; // jours de fermeture exceptionnelle (AAAA-MM-JJ)
+  var FERMETURES=['2026-11-01','2026-11-11','2026-12-11','2026-12-12','2026-12-13']; // jours de fermeture exceptionnelle (AAAA-MM-JJ)
   function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   function ouvert(d){var w=d.getDay();return (w===0||w>=3)&&FERMETURES.indexOf(ymd(d))<0}
   var now=parisNow(),jours=[];
