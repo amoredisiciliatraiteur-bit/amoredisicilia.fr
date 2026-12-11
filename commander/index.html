@@ -402,5 +402,6 @@ textarea{min-height:64px;resize:vertical}
   })();
 })();
 </script>
+<script>(function(){try{var d=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris'}).format(new Date());if(d>='2026-12-11'&&d<='2026-12-13'){var stop=function(){['cb','wa','sms','bloc-cb'].forEach(function(i){var e=document.getElementById(i);if(e){e.hidden=true;e.disabled=true;e.style.display='none'}});var w=document.getElementById('wa');if(w&&!document.getElementById('cmd-fermee')){var p=document.createElement('p');p.id='cmd-fermee';p.style.cssText='background:#9D0E20;color:#FFF8EC;padding:14px;border-radius:12px;text-align:center;font-weight:700';p.textContent='Commandes fermées ce week-end. Rendez-vous mercredi 16 décembre dès 19h !';w.parentNode.insertBefore(p,w)}};document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#cb,#wa,#sms,.btn-wa,.btn-cb')){e.preventDefault();e.stopImmediatePropagation();}},true);if(document.readyState!=='loading')stop();else document.addEventListener('DOMContentLoaded',stop);}}catch(e){}})();</script>
 </body>
 </html>
