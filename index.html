@@ -631,7 +631,7 @@ footer{background:var(--sapin-3);color:#FFF8EC}
     var ouvertJour=function(d){return d===0||d>=3};
     var el=document.getElementById('statut'),tx=document.getElementById('statut-txt');
     var auj=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris'}).format(new Date());
-    var fermeExc=['2026-12-18','2026-12-20','2026-12-24','2026-12-25','2026-12-26','2026-12-27'].indexOf(auj)>=0;
+    var fermeExc=['2026-12-18','2026-12-20','2026-12-24','2026-12-25'].indexOf(auj)>=0;
     if(fermeExc){tx.textContent='Fermé ce soir'}
     else if(j>=0){
       if(ouvertJour(j)&&m>=1140&&m<1320){el.classList.add('ouvert');tx.textContent='Ouvert · jusqu’à 22h'}
