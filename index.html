@@ -302,11 +302,11 @@ footer{background:var(--sapin-3);color:#FFF8EC}
 <link rel="canonical" href="https://amoredisicilia.fr/">
 </head>
 <body>
-<!-- Fermeture exceptionnelle du 17/12/2026 (visible ce jour-là uniquement, heure de Paris) -->
+<!-- Fermeture exceptionnelle du 18/12/2026 (visible ce jour-là uniquement, heure de Paris) -->
 <div id="fermeture-exc" hidden style="position:relative;z-index:50;background:#9D0E20;color:#FFF8EC;text-align:center;padding:14px 18px;font:700 1rem/1.4 'Figtree','Helvetica Neue',Arial,sans-serif">
-  ⚠️ Fermeture exceptionnelle ce soir, jeudi 17 décembre : pas de vente à emporter ni de commandes.<br><span style="font-weight:500">On vous retrouve demain, vendredi 18 décembre, dès 19h. Grazie mille !</span>
+  ⚠️ Fermeture exceptionnelle ce soir, vendredi 18 décembre : pas de vente à emporter ni de commandes.<br><span style="font-weight:500">Grazie mille et à très vite !</span>
 </div>
-<script>(function(){try{var d=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris'}).format(new Date());if(d==='2026-12-17')document.getElementById('fermeture-exc').hidden=false;}catch(e){}})();</script>
+<script>(function(){try{var d=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris'}).format(new Date());if(d==='2026-12-18')document.getElementById('fermeture-exc').hidden=false;}catch(e){}})();</script>
 
 
 <header class="top">
@@ -631,8 +631,8 @@ footer{background:var(--sapin-3);color:#FFF8EC}
     var ouvertJour=function(d){return d===0||d>=3};
     var el=document.getElementById('statut'),tx=document.getElementById('statut-txt');
     var auj=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris'}).format(new Date());
-    var fermeExc=['2026-12-17'].indexOf(auj)>=0;
-    if(fermeExc){tx.textContent='Fermé ce soir · demain 19h'}
+    var fermeExc=['2026-12-18'].indexOf(auj)>=0;
+    if(fermeExc){tx.textContent='Fermé ce soir'}
     else if(j>=0){
       if(ouvertJour(j)&&m>=1140&&m<1320){el.classList.add('ouvert');tx.textContent='Ouvert · jusqu’à 22h'}
       else if(ouvertJour(j)&&m<1140){tx.textContent='Ouvre ce soir à 19h'}
